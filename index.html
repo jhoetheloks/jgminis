@@ -50,9 +50,12 @@
 <script>
   // Endereço do app publicado no Google Apps Script
   const APP = 'https://script.google.com/macros/s/AKfycbwxJx1_7OWT2SNQFYc2PNKsobwwAXVnrLU0izfjka6GdV4MnRBYaSo15vkigjBqBtfsqg/exec';
+  // chave de acesso (link enviado pelo administrador): guarda no aparelho para o app instalado
+  let chave = ''; try { const q = new URLSearchParams(location.search).get('k'); if (q) { localStorage.setItem('jg_k', q); history.replaceState(null, '', location.pathname); } chave = localStorage.getItem('jg_k') || ''; } catch (e) {}
+  const URL_APP = APP + (chave ? '?k=' + encodeURIComponent(chave) : '');
   const app = document.getElementById('app'), capa = document.getElementById('capa');
-  document.getElementById('direto').href = APP; document.getElementById('dica').href = APP;
-  app.src = APP;
+  document.getElementById('direto').href = URL_APP; document.getElementById('dica').href = URL_APP;
+  app.src = URL_APP;
   const esconderCapa = () => { capa.style.opacity = 0; setTimeout(() => capa.style.display = 'none', 400); };
   app.addEventListener('load', () => setTimeout(() => { esconderCapa(); const d = document.getElementById('dica'); d.style.display = 'inline-block'; setTimeout(() => d.style.display = 'none', 15000); }, 1500));
   // se demorar muito, oferece abrir direto
