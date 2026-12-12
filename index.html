@@ -13,7 +13,11 @@
 <meta name="apple-mobile-web-app-title" content="JG minis">
 <style>
   html, body { margin: 0; height: 100%; background: #162b67; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f5f6f8; }
+  /* respeita as barras do celular (relógio em cima, botões embaixo) no modo aplicativo */
+  #app { position: fixed; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px);
+         left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px);
+         width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+         height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); border: 0; background: #f5f6f8; }
   #capa { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
           background: #162b67; color: #fff; text-align: center; padding: 24px; transition: opacity .4s; z-index: 2; }
   #capa img { width: 180px; max-width: 50vw; }
@@ -23,7 +27,7 @@
   #planoB { display: none; flex-direction: column; gap: 10px; align-items: center; }
   .btn { display: inline-block; background: #f59e0b; color: #111; font-weight: 700; padding: 12px 22px; border-radius: 999px; text-decoration: none; border: 0; font-size: 16px; cursor: pointer; }
   .btn.claro { background: transparent; color: #fff; border: 2px solid #ffffff88; }
-  #instalar { position: fixed; right: 12px; bottom: 12px; z-index: 3; display: none; box-shadow: 0 4px 14px #0005; }
+  #instalar { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 3; display: none; box-shadow: 0 4px 14px #0005; }
 </style>
 </head>
 <body>
@@ -41,7 +45,7 @@
 </div>
 
 <button class="btn" id="instalar">⬇ Instalar app</button>
-<a class="btn claro" id="dica" href="#" target="_top" style="position:fixed;left:12px;bottom:12px;z-index:3;display:none;background:#162b67;font-size:13px;padding:8px 14px">Ficou em branco? Abrir o app direto</a>
+<a class="btn claro" id="dica" href="#" target="_top" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));z-index:3;display:none;background:#162b67;font-size:13px;padding:8px 14px">Ficou em branco? Abrir o app direto</a>
 
 <script>
   // Endereço do app publicado no Google Apps Script
