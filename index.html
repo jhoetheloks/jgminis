@@ -55,7 +55,12 @@
   const URL_APP = APP + (chave ? '?k=' + encodeURIComponent(chave) : '');
   const app = document.getElementById('app'), capa = document.getElementById('capa');
   document.getElementById('direto').href = URL_APP; document.getElementById('dica').href = URL_APP;
-  app.src = URL_APP;
+  // iPhone/iPad: o Safari bloqueia o login do Google dentro do quadro (erro 401) → abre o app direto no Google
+  const ehIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ehIOS && !/[?&]quadro=1/.test(location.search)) {
+    document.getElementById('msg').textContent = 'Abrindo o JG minis…';
+    setTimeout(() => location.replace(URL_APP), 600);
+  } else app.src = URL_APP;
   const esconderCapa = () => { capa.style.opacity = 0; setTimeout(() => capa.style.display = 'none', 400); };
   app.addEventListener('load', () => setTimeout(() => { esconderCapa(); const d = document.getElementById('dica'); d.style.display = 'inline-block'; setTimeout(() => d.style.display = 'none', 15000); }, 1500));
   // se demorar muito, oferece abrir direto
